@@ -1,0 +1,3 @@
+package main
+import("bytes";"fmt";"io";"net/http";"os";"time")
+func main(){if len(os.Args)<2||len(os.Args)>3{os.Exit(2)};c:=http.Client{Timeout:3*time.Second,CheckRedirect:func(_ *http.Request,_ []*http.Request)error{return http.ErrUseLastResponse}};r,e:=c.Get(os.Args[1]);if e!=nil{fmt.Fprintln(os.Stderr,"HTTP request failed");os.Exit(1)};b,e:=io.ReadAll(io.LimitReader(r.Body,1048576));closeErr:=r.Body.Close();if e!=nil||closeErr!=nil||r.StatusCode<200||r.StatusCode>=300{fmt.Fprintln(os.Stderr,"HTTP probe failed");os.Exit(1)};if len(os.Args)==3&&!bytes.Contains(b,[]byte(os.Args[2])){fmt.Fprintln(os.Stderr,"expected response marker absent");os.Exit(1)}}

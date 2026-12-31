@@ -20,7 +20,7 @@ services:
     tmpfs:
       - "/tmp:mode=1777"
     environment:
-      SYNCTHING_PASSWORD: "${SYNCTHING_PASSWORD:?Set SYNCTHING_PASSWORD locally before starting}"
+      SYNCTHING_PASSWORD: "${SYNCTHING_PASSWORD:-}"
 volumes:
   config: {}
   data: {}
